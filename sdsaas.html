@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avukat | Buket Ünlü Hatip</title>
+  <link rel="icon" type="image/png" href="Betül ünLÜ HATİP.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+          html{
+        scroll-behavior: smooth;
+      }
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --primary:#d4af37;
+      --text:#0f172a;
+      --muted:#475569;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;text-shadow:none!important;filter:none!important}
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:linear-gradient(135deg,#f8fafc,#eef2f7);
+      color:var(--text);
+    }
+
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(248,250,252,.9);
+      border-bottom:1px solid rgba(212,175,55,.25)
+    }
+
+    .navbar{
+      max-width:1200px;margin:auto;padding:18px 24px;
+      display:flex;justify-content:space-between;align-items:center
+    }
+
+    .logo{font-size:1.4rem;font-weight:700;color:var(--primary)}
+
+    .menu-toggle{
+      display:none;
+      border:1px solid rgba(212,175,55,.35);
+      background:transparent;
+      color:var(--primary);
+      border-radius:10px;
+      padding:8px 10px;
+      font-size:1rem;
+      cursor:pointer
+    }
+
+    .nav-links{display:flex;gap:28px}
+    .nav-social{display:flex;gap:16px}
+    .nav-social a{color:var(--primary);font-size:1.1rem;text-decoration:none;transition:color .25s ease, box-shadow .25s ease}
+    .nav-social a:hover{color:#e6c65c;box-shadow:0 0 0 2px rgba(212,175,55,.25);border-radius:6px}
+    .nav-links a{
+      color:var(--text);
+      text-decoration:none;
+      font-weight:500;
+      padding:8px 14px;
+      border-radius:10px;
+      transition:background .25s ease, color .25s ease, box-shadow .25s ease
+    }
+    .nav-links a:hover{
+      background:rgba(212,175,55,.15);
+      color:var(--primary);
+      box-shadow:0 0 0 2px rgba(212,175,55,.25)
+    }
+    .nav-links a:hover{color:var(--primary)}
+
+    .hero{
+      max-width:1300px;margin:auto;
+      padding:80px 24px
+    }
+
+    .hero-slider{
+      position:relative;overflow:hidden;
+      border-radius:20px;
+      border:1px solid rgba(212,175,55,.25)
+    }
+
+    .slides{display:flex;transition:transform .6s ease}
+    .slide{min-width:100%;height:460px}
+    .slide img{width:100%;height:100%;object-fit:cover}
+
+    .click-zone{
+      position:absolute;top:0;height:100%;width:50%;cursor:pointer;z-index:5
+    }
+    .click-zone.left{left:0}
+    .click-zone.right{right:0}
+
+    .slider-nav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#475569;cursor:pointer}
+    .dot.active{background:var(--primary)}
+
+    .features{
+      max-width:1200px;margin:auto;padding:80px 24px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:28px
+    }
+
+    .feature{
+      background:var(--card);
+      border:1px solid rgba(212,175,55,.25);
+      border-radius:20px;padding:32px;
+      transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease
+    }
+    .feature:hover{
+      transform:translateY(-6px);
+      border-color:var(--primary);
+      box-shadow:0 12px 30px rgba(212,175,55,.25)
+    }
+
+    footer{
+      padding:40px 24px;text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(212,175,55,.25)
+    }
+
+    @media(max-width:900px){
+      .navbar{flex-wrap:wrap;gap:12px}
+      .logo{font-size:1.2rem}
+      .menu-toggle{display:block;margin-left:auto}
+
+      .hero{
+        padding:40px 16px 40px;
+        text-align:center
+      }
+
+      .hero-slider{margin-top:24px}
+      .slide{height:240px}
+
+      .features{
+        grid-template-columns:1fr;
+        gap:20px
+      }
+
+      .feature{
+        padding:24px
+      }
+
+      .nav-links{
+        display:none;
+        width:100%;
+        order:3;
+        flex-direction:column;
+        gap:10px;
+        padding-top:8px
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{display:block}
+
+      .nav-social{order:2}
+
+      #hizmetler{padding:50px 16px!important}
+      #hakkimizda{
+        display:flex!important;
+        flex-direction:column;
+        gap:18px;
+        margin-left:0!important;
+        padding:50px 16px!important
+      }
+      #hakkimizda img{
+        width:100%!important;
+        max-width:280px
+      }
+      #iletisim{
+        display:flex!important;
+        flex-direction:column;
+        gap:18px;
+        padding:50px 16px!important
+      }
+      #iletisim iframe{
+        width:100%!important;
+        height:220px!important
+      }
+
+      .feature:active{
+        transform:translateY(-6px);
+        border-color:var(--primary);
+        box-shadow:0 12px 30px rgba(212,175,55,.25)
+      }
+
+      .nav-social a:active{
+        color:#e6c65c;
+        box-shadow:0 0 0 2px rgba(212,175,55,.25);
+        border-radius:6px
+      }
+
+    }
+    
+  </style>
+</head>
+<body>
+
+<header >
+  <div class="navbar" style="display: flex;" >
+    <div class="logo">Betül Ünlü Hatip</div>
+    <nav class="nav-links" >
+      <a href="#anasayfa">Anasayfa</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="nav-social">
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%20bilgi%20almak%20istiyorum" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </div>
+</header>
+
+<section id="anasayfa" class="hero">
+  <div class="hero-slider">
+    <div class="click-zone left" onclick="prevSlide()"></div>
+    <div class="click-zone right" onclick="nextSlide()"></div>
+
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600" alt="Hukuk"></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600" alt="Ofis"></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=1600" alt="Adalet"></div>
+    </div>
+  </div>
+
+  <div class="slider-nav">
+    <span class="dot active" onclick="goSlide(0)"></span>
+    <span class="dot" onclick="goSlide(1)"></span>
+    <span class="dot" onclick="goSlide(2)"></span>
+  </div>
+</section>
+
+<section id="hizmetler" style="margin:auto;padding:80px 24px">
+  <h2 style="font-size:2.4rem;margin-bottom:48px;text-align:center">Hizmetlerimiz</h2>
+  <div class="features">
+  <div class="feature"><h3>⚖️ Hukuki Danışmanlık</h3><p>Müvekkillerimize her aşamada şeffaf, güvenilir ve profesyonel hukuki destek sunuyoruz.</p></div>
+  <div class="feature"><h3>🏛 Dava Takibi</h3><p>Tüm dava süreçlerini titizlikle takip ediyor, hak kaybı yaşanmaması için süreci yakından yönetiyoruz.</p></div>
+  <div class="feature"><h3>📄 Sözleşme ve Evrak</h3><p>Sözleşmelerin hazırlanması, incelenmesi ve hukuki uygunluğunun sağlanması konusunda hizmet veriyoruz.</p></div>
+  </div>
+</section>
+
+<section id="hakkimizda" style="display:flex;margin:auto;padding:80px 24px;margin-left:180px ;"><br>
+  <div>
+    <h2 style="font-size:2.4rem;margin-bottom:24px">Hakkımızda</h2>
+  <p style="color:var(--muted);line-height:1.7;max-width:900px">Kuruluşumuzdan bu yana hukukun üstünlüğü ilkesini esas alarak, müvekkillerimize güvenilir ve çözüm odaklı hizmet sunmayı amaçlıyoruz. Deneyimli ekibimiz ile her dosyayı kendi dosyamız gibi ele alıyor, sürecin her aşamasında şeffaf iletişim kuruyoruz.</p>
+  
+  </div>
+  <img src="İMG/Ekran görüntüsü 2026-02-07 000557.png" alt="Buket Ünlü Hatip" style="width:150px ;border-radius: 6px;">
+</section>
+
+
+<footer><section id="iletisim" style="display: flex; text-align: left; max-width:1200px;margin:auto;padding:80px 24px">
+  
+  <div>
+    <h2 style="font-size:2.4rem;margin-bottom:24px">İletişim</h2>
+    <p style="color:var(--muted);margin-bottom:12px">Bizimle iletişime geçmek için aşağıdaki bilgileri kullanabilirsiniz.</p>
+  <p>📍 Ankara, Türkiye</p><br>
+  <p>📞 0 (5XX) XXX XX XX</p><br>
+  <p>✉️ info@ornekavukatlik.com</p>
+  </div>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1931.93994611002!2d30.529622383614665!3d39.76741990105411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cc15c394898031%3A0x1f2036e317b6055a!2sKodteknik%20Akademi!5e0!3m2!1str!2str!4v1770914640762!5m2!1str!2str" width="600" height="450" style=" border:0;height: 250px; border-radius: 6px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  
+</section>© 2026 Modern Template
+
+
+</footer>
+
+<script>
+let index=0;
+const slides=document.getElementById('slides');
+const dots=document.querySelectorAll('.dot');
+
+function goSlide(i){
+  if(!slides) return;
+  index=i;
+  slides.style.transform=`translateX(-${i*100}%)`;
+  dots.forEach(d=>d.classList.remove('active'));
+  dots[i].classList.add('active');
+}
+
+function nextSlide(){index=(index+1)%3;goSlide(index)}
+function prevSlide(){index=(index-1+3)%3;goSlide(index)}
+
+setInterval(()=>prevSlide(),5000);
+</script>
+</body>
+</html>
